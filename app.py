@@ -444,11 +444,10 @@ def main():
                 
                 with col2:
                     durasi = results['waktu_selesai_terakhir']
+                    # Hanya tampilkan durasi tanpa perbandingan dengan target
                     st.metric(
                         "⏰ Durasi",
-                        f"{durasi:.1f} menit",
-                        delta=f"{durasi - target_time:.1f}" if durasi != target_time else None,
-                        delta_color="inverse"
+                        f"{durasi:.1f} menit"
                     )
                 
                 with col3:
@@ -463,13 +462,7 @@ def main():
                         f"{results['avg_batch_size']:.1f} ompreng"
                     )
                 
-                # Evaluasi target
-                if abs(durasi - target_time) < 2:
-                    st.success(f"✅ MENDekati target {target_time} menit!")
-                elif durasi < target_time:
-                    st.warning(f"⚠️ Terlalu cepat {durasi:.1f} menit (target {target_time})")
-                else:
-                    st.warning(f"⚠️ Terlalu lambat {durasi:.1f} menit (target {target_time})")
+                # Hapus bagian evaluasi target
                 
                 # Detail hasil
                 with st.expander("📋 Detail Hasil"):
